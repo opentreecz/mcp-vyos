@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-vyos"
+version = "0.1.0"
+description = "MCP (Model Context Protocol) Server for VyOS router administration over the HTTPS API and SSH"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "OpenTree"}
+]
+keywords = ["mcp", "vyos", "router", "firewall", "networking", "modelcontextprotocol", "llm", "automation"]
+dependencies = [
+    "mcp>=1.26.0,<2",
+    "requests>=2.31.0,<3",
+    "paramiko>=3.4.0,<4",
+    "python-dotenv>=1.0.0,<2",
+    "pydantic>=2.0,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-mock>=3.12.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+mcp-vyos = "mcp_vyos.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F", "B", "I"]
+ignore = ["B904"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
